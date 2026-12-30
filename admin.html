@@ -1,6 +1,14 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manage products</title>
-<style>body{font:18px 'Times New Roman',serif;max-width:30rem;margin:auto;padding:1rem}input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;margin:.3rem 0}</style>
-<h1>Manage products</h1><p id="msg"></p>
+<style>
+body{font:18px 'Times New Roman',serif;color:#1b1464;margin:0 auto;max-width:30rem;padding:1rem;min-height:100vh;background:radial-gradient(circle at 10% 0,#ffb3e6,transparent 45%),radial-gradient(circle at 90% 25%,#b9d8ff,transparent 45%),#fdf8ff}
+h1{color:#fff;text-align:center;border-radius:22px;padding:1.2rem;background:linear-gradient(90deg,#1f3bb3,#7a15a8,#e0108c)}
+#login,#panel{background:#fff;color:#1b1464;border-radius:22px;padding:1rem;box-shadow:0 6px 20px #7a15a833}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:.8rem;margin:.4rem 0;border-radius:14px;border:2px solid #dcc2ff;background:#fff;color:#1b1464}
+button{border:0;font-weight:700;color:#fff;background:linear-gradient(90deg,#7a15a8,#e0108c)}
+#list p{background:#f6e8ff;border-radius:16px;padding:.8rem;font-weight:700}
+#msg{text-align:center;font-weight:700}[hidden]{display:none}
+</style>
+<h1>Buumba’s Collection<br><small>Manage products</small></h1><p id="msg"></p>
 <div id="login"><input id="email" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Log in</button></div>
 <div id="panel" hidden><input id="pname" placeholder="Product name"><select id="cat"><option value="0">Slippers<option value="1">Bags<option value="2">Clothes<option value="3">Colognes<option value="4">Gift packages</select>
 <input id="price" type="number" min="0" placeholder="Price in Kwacha"><input id="file" type="file" accept="image/*"><button id="add">Add product</button><div id="list"></div></div>
