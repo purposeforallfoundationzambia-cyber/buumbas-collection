@@ -9,12 +9,12 @@ button{border:0;font-weight:700;color:#fff;background:linear-gradient(90deg,#7a1
 #msg{text-align:center;font-weight:700}[hidden]{display:none}
 </style>
 <h1>Buumba’s Collection<br><small>Manage products</small></h1><p id="msg"></p>
-<div id="login"><input id="email" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Log in</button></div>
+<div id="login"><input id="pw" type="password" placeholder="Enter password"><button id="in">Log in</button></div>
 <div id="panel" hidden><input id="pname" placeholder="Product name"><select id="cat"><option value="0">Slippers<option value="1">Bags<option value="2">Clothes<option value="3">Colognes<option value="4">Gift packages</select>
 <input id="price" type="number" min="0" placeholder="Price in Kwacha"><input id="file" type="file" accept="image/*"><button id="add">Add product</button><div id="list"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),say=t=>msg.textContent=t;
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}}),say=t=>msg.textContent=t;
 async function load(){const{data,error}=await db.from("products").select().order("id");if(error)return say(error.message);
 list.replaceChildren(...data.map(p=>{const d=document.createElement("p"),e=document.createElement("button"),x=document.createElement("button");
 d.textContent=p.name+" – K"+p.price;e.textContent="Change price";x.textContent="Delete";
@@ -22,7 +22,7 @@ e.onclick=async()=>{const v=prompt("New price",p.price);if(!v)return;const r=awa
 x.onclick=async()=>{if(!confirm("Delete "+p.name+"?"))return;const r=await db.from("products").delete().eq("id",p.id);say(r.error?r.error.message:"Deleted");load()};
 d.append(e,x);return d}))}
 function open_(){login.hidden=true;panel.hidden=false;load()}
-document.getElementById("in").onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:email.value,password:pw.value});error?say(error.message):open_()};
+document.getElementById("in").onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:"buumbachoongo160@gmail.com",password:pw.value});error?say(error.message):open_()};
 add.onclick=async()=>{const f=file.files[0];if(!pname.value||!price.value||!f)return say("Fill in name, price and photo.");
 say("Uploading…");add.disabled=true;
 const slow=setTimeout(()=>{say("This is taking long. Check your internet or turn off the VPN, then refresh.");add.disabled=false},60000);
@@ -33,5 +33,5 @@ const path=Date.now()+".jpg",b=db.storage.from("photos");
 const u=await b.upload(path,small,{contentType:small.type});clearTimeout(slow);add.disabled=false;if(u.error)return say(u.error.message);
 const r=await db.from("products").insert({name:pname.value,category:+cat.value,price:+price.value,photo:b.getPublicUrl(path).data.publicUrl});
 say(r.error?r.error.message:"Added");load()};
-db.auth.getSession().then(r=>r.data.session&&open_());
+
 </script>
