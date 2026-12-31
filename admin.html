@@ -24,8 +24,13 @@ d.append(e,x);return d}))}
 function open_(){login.hidden=true;panel.hidden=false;load()}
 document.getElementById("in").onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:email.value,password:pw.value});error?say(error.message):open_()};
 add.onclick=async()=>{const f=file.files[0];if(!pname.value||!price.value||!f)return say("Fill in name, price and photo.");
-say("Uploading…");const path=Date.now()+"."+f.name.split(".").pop(),b=db.storage.from("photos");
-const u=await b.upload(path,f);if(u.error)return say(u.error.message);
+say("Uploading…");add.disabled=true;
+const slow=setTimeout(()=>{say("This is taking long. Check your internet or turn off the VPN, then refresh.");add.disabled=false},60000);
+let small=f;try{const im=await createImageBitmap(f),k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");
+c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+small=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.8))||f}catch(e){}
+const path=Date.now()+".jpg",b=db.storage.from("photos");
+const u=await b.upload(path,small,{contentType:small.type});clearTimeout(slow);add.disabled=false;if(u.error)return say(u.error.message);
 const r=await db.from("products").insert({name:pname.value,category:+cat.value,price:+price.value,photo:b.getPublicUrl(path).data.publicUrl});
 say(r.error?r.error.message:"Added");load()};
 db.auth.getSession().then(r=>r.data.session&&open_());
