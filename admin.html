@@ -11,7 +11,7 @@ button{border:0;font-weight:700;color:#fff;background:linear-gradient(90deg,#7a1
 <h1>Buumba’s Collection<br><small>Manage products</small></h1><p id="msg"></p>
 <div id="login"><input id="pw" type="password" placeholder="Enter password"><button id="in">Log in</button></div>
 <div id="panel" hidden><input id="pname" placeholder="Product name"><select id="cat"><option value="0">Slippers<option value="1">Bags<option value="2">Clothes<option value="3">Colognes<option value="4">Gift packages</select>
-<input id="price" type="number" min="0" placeholder="Price in Kwacha"><input id="file" type="file" accept="image/*"><button id="add">Add product</button><div id="list"></div></div>
+<input id="price" type="number" min="0" placeholder="Price in Kwacha"><input id="file" type="file" accept="image/*"><button id="add">Add product</button><div id="list"></div><h3>Change password</h3><input id="np" type="password" placeholder="New password (8+ characters)"><input id="np2" type="password" placeholder="Type it again"><button id="cp">Change password</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}}),say=t=>msg.textContent=t;
@@ -34,4 +34,7 @@ const u=await b.upload(path,small,{contentType:small.type});clearTimeout(slow);a
 const r=await db.from("products").insert({name:pname.value,category:+cat.value,price:+price.value,photo:b.getPublicUrl(path).data.publicUrl});
 say(r.error?r.error.message:"Added");load()};
 
+cp.onclick=async()=>{const t=m=>{say(m);scrollTo(0,0)};
+if(np.value.length<8)return t("Use at least 8 characters.");if(np.value!==np2.value)return t("The two passwords don’t match.");
+const{error}=await db.auth.updateUser({password:np.value});if(error)return t(error.message);np.value=np2.value="";t("Password changed. Use the new one next time.")};
 </script>
